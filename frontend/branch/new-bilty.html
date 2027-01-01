@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>New Bilty | BiltySetu</title>
+  <link rel="stylesheet" href="new-bilty.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-image-box">
+          <img src="../../assets/logo.png" alt="BiltySetu Logo">
+        </div>
+        <div class="logo-text">
+          <h2>BiltySetu</h2>
+          <p>Branch Employee</p>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Employee navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="nem-bilty.html">New Bilty / Booking</a>
+        <a href="bilty-records.html">Bilty Records</a>
+        <a href="cash-record.html">Cash Record</a>
+        <a href="tracking.html">Tracking</a>
+      </nav>
+        <a href="index.html" class="menu-link logout-link">
+                Logout
+            </a>
+      <div class="sidebar-foot">BiltySetu Courier Management</div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="true">☰</button>
+        <div class="page-heading">
+          <span class="eyebrow">BRANCH OPERATIONS</span>
+          <h1>New Bilty</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="today-date" id="todayDate">Bilty Entry</div>
+          <div class="user-avatar">BE</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="intro-row">
+          <div>
+            <h2>Create New Bilty</h2>
+            <p>Enter consignor, consignee and consignment details to prepare a bilty.</p>
+          </div>
+          <div class="bilty-status"><span></span>New Entry</div>
+        </div>
+
+        <form id="biltyForm">
+          <section class="panel booking-panel">
+            <div class="section-title">
+              <div class="section-icon">01</div>
+              <div><h3>Booking Information</h3><p>Activity, route and LR information</p></div>
+            </div>
+            <div class="booking-grid">
+              <div class="field">
+                <label for="activity">Activity <b>*</b></label>
+                <select id="activity" required><option value="Booking">Booking</option><option value="Delivery">Delivery</option><option value="Return">Return</option></select>
+              </div>
+              <div class="field">
+                <label for="startingCity">Starting City <b>*</b></label>
+                <input id="startingCity" placeholder="Starting city" required>
+              </div>
+              <div class="field">
+                <label for="destinationCity">Destination City <b>*</b></label>
+                <input id="destinationCity" placeholder="Destination city" required>
+              </div>
+              <div class="field">
+                <label for="paymentType">Payment Type <b>*</b></label>
+                <select id="paymentType" required><option value="To Pay">To Pay</option><option value="Paid">Paid</option><option value="To Be Billed">To Be Billed</option></select>
+              </div>
+              <div class="field">
+                <label for="startingBranch">Starting Branch <b>*</b></label>
+                <input id="startingBranch" placeholder="Logged-in branch" required>
+                <small class="field-hint">Branch can be filled automatically from employee account later.</small>
+              </div>
+              <div class="field branch-field">
+                <label for="destinationBranch">Destination Branch <b>*</b></label>
+                <select id="destinationBranch" required><option value="">Select destination branch</option></select>
+              </div>
+              <div class="last-lr-note"><span>LAST BILTY / LR</span><strong>Will appear after previous bilty is connected</strong></div>
+              <div class="field">
+                <label for="manualLr">Manual LR Number</label>
+                <input id="manualLr" placeholder="Enter only if an external LR is used">
+              </div>
+            </div>
+          </section>
+
+          <div class="party-grid">
+            <section class="panel party-panel">
+              <div class="party-heading">
+                <div class="section-icon">02</div><div><h3>Sender Details</h3><p>Consignor information</p></div>
+                <label class="same-check"><input type="checkbox" id="senderConsignor"> Consignor</label>
+              </div>
+              <div class="form-grid sender-grid">
+                <div class="field">
+                  <label for="senderMobile">Sender Mobile</label>
+                  <div class="phone-wrap"><span>+91</span><input id="senderMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Mobile number"></div>
+                </div>
+                <div class="field span-2">
+                  <label for="senderName">Sender Name <b>*</b></label>
+                  <input id="senderName" required placeholder="Enter sender name">
+                </div>
+                <div class="field span-3">
+                  <label for="senderAddress">Sender Full Address <b>*</b></label>
+                  <textarea id="senderAddress" rows="2" required placeholder="House / street / area / landmark"></textarea>
+                </div>
+                <div class="field span-3">
+                  <label for="senderCityState">Sender City &amp; State <b>*</b></label>
+                  <input id="senderCityState" required placeholder="e.g. Delhi, Delhi">
+                </div>
+              </div>
+              <div class="tab-strip"><span class="tab active">GSTIN &amp; E-WAY BILL</span><span class="tab">ID PROOF</span><span class="tab">BILL INFO</span></div>
+              <div class="form-grid two-col">
+                <div class="field"><label for="senderGstin">Sender GSTIN</label><input id="senderGstin" placeholder="GSTIN (optional)"></div>
+                <div class="field"><label for="ewayBill">E-Way Bill Number</label><input id="ewayBill" placeholder="E-Way Bill (optional)"></div>
+                <div class="field"><label for="senderIdProof">ID Proof Type</label><select id="senderIdProof"><option value="">Select ID proof</option><option>Aadhaar</option><option>PAN</option><option>Driving Licence</option><option>Voter ID</option><option>Other</option></select></div>
+                <div class="field"><label for="senderIdNumber">ID Proof Number</label><input id="senderIdNumber" placeholder="ID number (optional)"></div>
+                <div class="field span-2"><label for="senderBillInfo">Bill Information</label><input id="senderBillInfo" placeholder="Invoice / bill reference (optional)"></div>
+              </div>
+            </section>
+
+            <section class="panel party-panel">
+              <div class="party-heading">
+                <div class="section-icon">03</div><div><h3>Receiver Details</h3><p>Consignee information</p></div>
+                <label class="same-check"><input type="checkbox" id="receiverConsignee"> Consignee</label>
+              </div>
+              <div class="form-grid sender-grid">
+                <div class="field">
+                  <label for="receiverMobile">Receiver Mobile</label>
+                  <div class="phone-wrap"><span>+91</span><input id="receiverMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Mobile number"></div>
+                </div>
+                <div class="field span-2">
+                  <label for="receiverName">Receiver Name</label>
+                  <input id="receiverName" placeholder="Enter receiver name (optional)">
+                </div>
+                <div class="field span-3">
+                  <label for="receiverAddress">Receiver Full Address</label>
+                  <textarea id="receiverAddress" rows="2" placeholder="House / street / area / landmark (optional)"></textarea>
+                </div>
+                <div class="field span-3">
+                  <label for="receiverCityState">Receiver City &amp; State</label>
+                  <input id="receiverCityState" placeholder="e.g. Agra, Uttar Pradesh">
+                </div>
+              </div>
+              <div class="tab-strip"><span class="tab active">RECEIVER GSTIN</span></div>
+              <div class="form-grid two-col">
+                <div class="field"><label for="receiverGstin">Receiver GSTIN</label><input id="receiverGstin" placeholder="GSTIN (optional)"></div>
+              </div>
+              <div class="info-note">Receiver name, mobile and address are optional. Destination Branch is required.</div>
+            </section>
+          </div>
+
+          <section class="panel consignment-panel">
+            <div class="section-title">
+              <div class="section-icon">04</div>
+              <div><h3>Consignment Details</h3><p>Add each type of parcel / goods in a separate row</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="consignment-table">
+                <thead><tr><th>Consignment Type</th><th>Description</th><th>Unit / Nag</th><th>Goods Value (₹)</th><th>Rate (₹)</th><th>Freight (₹)</th><th>Action</th></tr></thead>
+                <tbody id="consignmentRows">
+                  <tr>
+                    <td><select aria-label="Consignment type"><option value="">- Select -</option><option>Bag</option><option>Box</option><option>FTL</option><option>Nag</option></select></td>
+                    <td><input aria-label="Description" placeholder="Write description"></td>
+                    <td><input aria-label="Unit" class="unit-input" type="number" min="0" placeholder="0"></td>
+                    <td><input aria-label="Goods value" type="number" min="0" placeholder="0"></td>
+                    <td><input aria-label="Rate" type="number" min="0" placeholder="0"></td>
+                    <td><input aria-label="Freight" class="freight-input" type="number" min="0" step="0.01" placeholder="0"></td>
+                    <td><button class="add-row" type="button" title="Add another row">＋ <span>Add</span></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">Add a separate row for each type of consignment. Freight is totalled automatically.</p>
+          </section>
+
+          <section class="charges-panel">
+            <div class="charges-heading"><div><span class="section-kicker">05 · BILL SUMMARY</span><h3>Freight &amp; Other Charges</h3></div><span class="charges-caption">Cash accounting only</span></div>
+            <div class="charges-grid">
+              <div class="field"><label for="totalFreight">Total Freight (₹)</label><input id="totalFreight" type="number" min="0" step="0.01" value="0" readonly></div>
+              <div class="operator">+</div>
+              <div class="field"><label for="pickupCartage">Pickup Cartage (₹)</label><input id="pickupCartage" type="number" min="0" step="0.01" value="0"></div>
+              <div class="operator">+</div>
+              <div class="field"><label for="hamali">Hamali (₹)</label><input id="hamali" type="number" min="0" step="0.01" value="0"></div>
+              <div class="operator equals">=</div>
+              <div class="gross-amount"><small>GROSS AMOUNT</small><strong id="grossAmount">₹ 0.00</strong></div>
+            </div>
+            <div class="form-grid cash-grid">
+              <div class="field"><label for="cashReceived">Cash Received (₹)</label><input id="cashReceived" type="number" min="0" step="0.01" value="0"></div>
+              <div class="field"><label for="balanceDue">Balance / Outstanding (₹)</label><input id="balanceDue" type="number" min="0" step="0.01" value="0" readonly></div>
+              <div class="field"><label for="chargeNote">Remarks</label><input id="chargeNote" placeholder="Optional note"></div>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button class="btn btn-outline" type="reset">Clear Form</button>
+            <button class="btn btn-primary" type="submit">BOOK CARGO <span>→</span></button>
+          </div>
+          <p class="form-disclaimer">Bilty saving, automatic LR generation, live branch lists and PDF generation will be connected with the backend in the next development step.</p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const appShell = document.getElementById('appShell');
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    function setMenuState(isOpen) {
+      const mobile = window.matchMedia('(max-width: 760px)').matches;
+      if (mobile) {
+        document.getElementById('sidebar').classList.toggle('open', isOpen);
+        sidebarOverlay.classList.toggle('show', isOpen);
+      } else {
+        appShell.classList.toggle('sidebar-collapsed', !isOpen);
+      }
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const mobile = window.matchMedia('(max-width: 760px)').matches;
+      const isOpen = mobile
+        ? !document.getElementById('sidebar').classList.contains('open')
+        : appShell.classList.contains('sidebar-collapsed');
+      setMenuState(isOpen);
+    });
+
+    sidebarOverlay.addEventListener('click', () => setMenuState(false));
+    window.addEventListener('resize', () => {
+      if (!window.matchMedia('(max-width: 760px)').matches) {
+        document.getElementById('sidebar').classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+      }
+    });
+
+    document.getElementById('todayDate').textContent =
+      new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+
+    const rows = document.getElementById('consignmentRows');
+    const totalFreight = document.getElementById('totalFreight');
+    const pickupCartage = document.getElementById('pickupCartage');
+    const hamali = document.getElementById('hamali');
+    const cashReceived = document.getElementById('cashReceived');
+    const balanceDue = document.getElementById('balanceDue');
+    const grossAmount = document.getElementById('grossAmount');
+
+    function updateAmounts() {
+      let freight = 0;
+      rows.querySelectorAll('.freight-input').forEach(input => freight += Number(input.value) || 0);
+      totalFreight.value = freight.toFixed(2);
+      const gross = freight + (Number(pickupCartage.value) || 0) + (Number(hamali.value) || 0);
+      grossAmount.textContent = '₹ ' + gross.toFixed(2);
+      balanceDue.value = Math.max(0, gross - (Number(cashReceived.value) || 0)).toFixed(2);
+    }
+
+    rows.addEventListener('input', updateAmounts);
+    rows.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const row = button.closest('tr');
+      if (button.classList.contains('add-row')) {
+        const clone = row.cloneNode(true);
+        clone.querySelectorAll('input').forEach(input => input.value = '');
+        clone.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
+        const actionCell = clone.lastElementChild;
+        actionCell.innerHTML = '<button class="remove-row" type="button" title="Remove row">− <span>Remove</span></button>';
+        rows.appendChild(clone);
+      } else if (button.classList.contains('remove-row')) {
+        row.remove();
+        updateAmounts();
+      }
+    });
+
+    [pickupCartage, hamali, cashReceived].forEach(input => input.addEventListener('input', updateAmounts));
+    document.getElementById('biltyForm').addEventListener('reset', () => setTimeout(updateAmounts, 0));
+   
+    updateAmounts();
+  </script>
+  <script src="branch.js"></script>
+</body>
+</html>

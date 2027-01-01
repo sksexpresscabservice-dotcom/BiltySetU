@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;600;700;800&display=swap');
+
+:root {
+    --navy: #102b50;
+    --navy-dark: #091d37;
+    --orange: #e9a12e;
+    --bg: #f3f5fa;
+    --white: #ffffff;
+    --text: #243247;
+    --muted: #7d899b;
+    --green: #16a36a;
+    --border: #e5e9f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 540px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(16, 43, 80, 0.08);
+}
+
+.success-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 22px;
+    background: #e7f7ef;
+    color: var(--green);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.success-card h1 {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.success-message {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.bilty-number-box {
+    background: #f5f7fb;
+    border: 1px dashed #b9c6d8;
+    border-radius: 12px;
+    padding: 22px 15px;
+    margin-bottom: 25px;
+}
+
+.bilty-number-box .label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+}
+
+.bilty-number-box h2 {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.number-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.pdf-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.pdf-details {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.pdf-icon {
+    width: 48px;
+    height: 48px;
+    background: #fff0ef;
+    color: #dc3939;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.pdf-text h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.pdf-text p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.download-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.download-btn:hover {
+    background: var(--navy-dark);
+}
+
+.dashboard-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.dashboard-btn:hover {
+    background: #f5f7fb;
+    border-color: var(--navy);
+}
+
+.footer-text {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .page-container {
+        padding: 20px 14px;
+    }
+
+    .success-card {
+        padding: 28px 20px;
+    }
+
+    .success-card h1 {
+        font-size: 21px;
+    }
+
+    .bilty-number-box h2 {
+        font-size: 23px;
+    }
+
+}

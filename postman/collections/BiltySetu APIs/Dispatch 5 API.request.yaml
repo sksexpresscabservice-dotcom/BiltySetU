@@ -1,0 +1,30 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/dispatch
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"from_branch_id\": 1,\r
+
+    \    \"to_branch_id\": 2,\r
+
+    \    \"transport_mode\": \"road\",\r
+
+    \    \"vehicle_number\": \"DL01AB1234\",\r
+
+    \    \"driver_name\": \"Test Driver\",\r
+
+    \    \"driver_phone\": \"9876543210\",\r
+
+    \    \"booking_ids\": [3],\r
+
+    \    \"remarks\": \"Dispatch API retest\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_07vt}}"
+order: 44000

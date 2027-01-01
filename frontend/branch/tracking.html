@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking | BiltySetu</title>
+
+    <link rel="stylesheet" href="tracking.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="../../assets/logo.png" alt="BiltySetu Logo">
+
+            <div class="brand-text">
+                <h2>BiltySetu</h2>
+                <span>Branch Employee</span>
+            </div>
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                Dashboard
+            </a>
+
+            <a href="new-bilty.html" class="menu-link">
+                New Bilty / Booking
+            </a>
+
+            <a href="bilty-records.html" class="menu-link">
+                Bilty Records
+            </a>
+
+            <a href="tracking.html" class="menu-link active">
+                Tracking
+            </a>
+
+            <a href="cash-records.html" class="menu-link">
+                Cash Records
+            </a>
+
+            <a href="index.html" class="menu-link logout-link">
+                Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <h4>BiltySetu</h4>
+            <p>Branch Management System</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <h2>Tracking</h2>
+                    <p>Branch Employee Panel</p>
+                </div>
+
+            </div>
+
+            <div class="profile">
+                <div class="profile-circle">E</div>
+
+                <div class="profile-info">
+                    <h4>Employee</h4>
+                    <span>Branch Staff</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE BODY -->
+        <section class="page-body">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>Parcel Tracking</h1>
+                    <p>Search and track your bilty and parcel movement details.</p>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH CARD -->
+            <div class="search-card">
+
+                <div class="section-heading">
+                    <h3>Track Your Bilty</h3>
+                    <p>Enter Bilty Number, Sender Name or Mobile Number.</p>
+                </div>
+
+                <div class="tracking-search">
+
+                    <input
+                        type="text"
+                        id="trackingSearch"
+                        placeholder="Enter Bilty Number / Mobile Number / Sender Name"
+                    >
+
+                    <button type="button" id="searchBtn">
+                        Search Bilty
+                    </button>
+
+                </div>
+
+                <p class="search-note">
+                    Search using any available bilty or sender details.
+                </p>
+
+            </div>
+
+
+            <!-- TRACKING RESULT -->
+            <div class="tracking-result">
+
+                <!-- RESULT HEADER -->
+                <div class="result-header">
+
+                    <div>
+                        <h3>Bilty Details</h3>
+                        <p>Complete parcel movement information.</p>
+                    </div>
+
+                    <div class="status-badge">
+                        In Transit
+                    </div>
+
+                </div>
+
+
+                <!-- BILTY INFORMATION -->
+                <div class="bilty-info-grid">
+
+                    <div class="info-box">
+                        <span>Bilty Number</span>
+                        <strong>BS10001</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Booking Date</span>
+                        <strong>27 Dec 2026</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Sender Name</span>
+                        <strong>Rahul Sharma</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Sender Mobile</span>
+                        <strong>XXXXXXXXXX</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>From Branch</span>
+                        <strong>Delhi Branch</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Destination Branch</span>
+                        <strong>Agra Branch</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Receiver Name</span>
+                        <strong>Amit Sharma</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Total Units</span>
+                        <strong>5 Units</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- MOVEMENT HISTORY -->
+                <div class="movement-section">
+
+                    <div class="section-heading">
+                        <h3>Parcel Movement History</h3>
+                        <p>Complete journey from booking to delivery.</p>
+                    </div>
+
+
+                    <div class="timeline">
+
+                        <!-- BOOKING -->
+                        <div class="timeline-item completed">
+
+                            <div class="timeline-marker"></div>
+
+                            <div class="timeline-content">
+
+                                <div class="timeline-heading">
+                                    <h4>Bilty Generated</h4>
+                                    <span class="timeline-status">Completed</span>
+                                </div>
+
+                                <p>Parcel booking successfully created.</p>
+
+                                <div class="timeline-details">
+                                    <span>Delhi Branch</span>
+                                    <span>27 Dec 2026 | 10:30 AM</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DISPATCH -->
+                        <div class="timeline-item completed">
+
+                            <div class="timeline-marker"></div>
+
+                            <div class="timeline-content">
+
+                                <div class="timeline-heading">
+                                    <h4>Dispatched</h4>
+                                    <span class="timeline-status">Completed</span>
+                                </div>
+
+                                <p>Parcel dispatched from origin branch.</p>
+
+                                <div class="timeline-details">
+                                    <span>Vehicle No.: DL01AB1234</span>
+                                    <span>27 Dec 2026 | 02:00 PM</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RECEIVING -->
+                        <div class="timeline-item current">
+
+                            <div class="timeline-marker"></div>
+
+                            <div class="timeline-content">
+
+                                <div class="timeline-heading">
+                                    <h4>Received at Destination Branch</h4>
+                                    <span class="timeline-status">Pending</span>
+                                </div>
+
+                                <p>Waiting for parcel receiving confirmation.</p>
+
+                                <div class="timeline-details">
+                                    <span>Agra Branch</span>
+                                    <span>Not Received Yet</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DELIVERY -->
+                        <div class="timeline-item pending">
+
+                            <div class="timeline-marker"></div>
+
+                            <div class="timeline-content">
+
+                                <div class="timeline-heading">
+                                    <h4>Delivered</h4>
+                                    <span class="timeline-status">Pending</span>
+                                </div>
+
+                                <p>Parcel delivery confirmation is pending.</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VEHICLE DETAILS -->
+                <div class="vehicle-section">
+
+                    <div class="section-heading">
+                        <h3>Vehicle Details</h3>
+                        <p>Vehicle information linked with this parcel.</p>
+                    </div>
+
+                    <div class="bilty-info-grid">
+
+                        <div class="info-box">
+                            <span>Vehicle Number</span>
+                            <strong>DL01AB1234</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Vehicle Type</span>
+                            <strong>Truck</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Driver Name</span>
+                            <strong>Driver Name</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Driver Mobile</span>
+                            <strong>XXXXXXXXXX</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECEIVING DETAILS -->
+                <div class="receiving-section">
+
+                    <div class="section-heading">
+                        <h3>Receiving Details</h3>
+                        <p>Parcel receiving information at destination branch.</p>
+                    </div>
+
+                    <div class="bilty-info-grid">
+
+                        <div class="info-box">
+                            <span>Received Branch</span>
+                            <strong>Agra Branch</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Received Date</span>
+                            <strong>Pending</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Received Units</span>
+                            <strong>Pending</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Receiving Status</span>
+                            <strong>Awaiting Confirmation</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER ACTION -->
+                <div class="result-actions">
+
+                    <button type="button" class="print-btn" onclick="window.print()">
+                        Print Tracking Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY SEARCH MESSAGE -->
+            <div class="empty-card" id="emptyMessage" style="display:none;">
+
+                <h3>No Bilty Found</h3>
+
+                <p>
+                    No matching bilty record found.
+                    Please check the Bilty Number or search details.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR FUNCTION -->
+<script>
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+
+    menuToggle.addEventListener("click", function () {
+
+        if (window.innerWidth <= 768) {
+
+            sidebar.classList.toggle("mobile-open");
+
+        } else {
+
+            sidebar.classList.toggle("collapsed");
+            mainContent.classList.toggle("expanded");
+
+        }
+
+    });
+
+
+    document.addEventListener("click", function(event) {
+
+        if (
+            window.innerWidth <= 768 &&
+            sidebar.classList.contains("mobile-open") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+
+            sidebar.classList.remove("mobile-open");
+
+        }
+
+    });
+
+</script>
+<script src="branch.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/admin/employees/3
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"employee_code\": \"TEST-EMP-003\",\r
+
+    \    \"branch_id\": 1,\r
+
+    \    \"employee_name\": \"Audit Test Employee Updated\",\r
+
+    \    \"email\": \"audit-test@example.com\",\r
+
+    \    \"phone\": \"9876543210\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0d5t}}"
+order: 94000

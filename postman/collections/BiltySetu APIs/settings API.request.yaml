@@ -1,0 +1,38 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/settings
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"company_name\": \"BiltySetu\",\r
+
+    \    \"company_logo_path\": \"assets/logo.png\",\r
+
+    \    \"phone\": \"9876543210\",\r
+
+    \    \"email\": \"info@biltysetu.com\",\r
+
+    \    \"address\": \"BiltySetu Main Office\",\r
+
+    \    \"city\": \"Delhi\",\r
+
+    \    \"state\": \"Delhi\",\r
+
+    \    \"pincode\": \"110001\",\r
+
+    \    \"country\": \"India\",\r
+
+    \    \"pdf_terms_conditions\": \"Goods once booked cannot be cancelled after dispatch without approval.\",\r
+
+    \    \"pdf_footer_text\": \"Thank you for choosing BiltySetu.\",\r
+
+    \    \"authorized_signatory\": \"Authorized Signatory\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0d5t}}"
+order: 104000

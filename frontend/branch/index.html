@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BiltySetu | Branch Employee Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <!-- LEFT SECTION -->
+
+        <section class="login-left">
+
+            <div class="brand">
+                <img src="../../assets/logo.png" alt="Biltysetu">
+
+                <div class="brand-info">
+                    <h2>BiltySetu</h2>
+                    <p>Courier Management System</p>
+                </div>
+            </div>
+
+            <div class="welcome-content">
+
+                <span class="welcome-tag">BRANCH EMPLOYEE PORTAL</span>
+
+                <h1>
+                    Your Branch.<br>
+                    Your Operations.<br>
+                    <span>One Platform.</span>
+                </h1>
+
+                <p>
+                    Manage daily courier operations with ease.
+                    Create bookings, generate bilty receipts,
+                    dispatch parcels and manage deliveries
+                    from your branch.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+                        <span>✓</span>
+                        New Courier Booking
+                    </div>
+
+                    <div class="feature">
+                        <span>✓</span>
+                        Bilty & Receipt Management
+                    </div>
+
+                    <div class="feature">
+                        <span>✓</span>
+                        Dispatch & Receiving
+                    </div>
+
+                    <div class="feature">
+                        <span>✓</span>
+                        Branch Operations Tracking
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="left-footer">
+                © 2026 BiltySetu. All rights reserved.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SECTION -->
+
+        <section class="login-right">
+
+            <div class="login-card">
+
+                <div class="mobile-brand">
+                    <div class="brand-logo">B</div>
+                    <h2>BiltySetu</h2>
+                </div>
+
+                <div class="login-heading">
+
+                    <span class="small-label">BRANCH EMPLOYEE LOGIN</span>
+
+                    <h1>Welcome Back!</h1>
+
+                    <p>
+                        Login to access your branch operations dashboard.
+                    </p>
+
+                </div>
+
+
+                <form id="branchLoginForm">
+
+                    <div class="form-group">
+
+                        <label for="branchCode">Branch Code</label>
+
+                        <input
+                            type="text"
+                            id="branchCode"
+                            name="branchCode"
+                            placeholder="Enter your branch code"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="employeeId">Employee ID / Username</label>
+
+                        <input
+                            type="text"
+                            id="employeeId"
+                            name="employeeId"
+                            placeholder="Enter your employee ID"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button type="button" id="togglePassword">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-options">
+
+                        <label class="remember">
+                            <input type="checkbox" id="remember">
+                            Remember me
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="login-btn">
+
+                        Login to Branch
+
+                        <span>→</span>
+
+                    </button>
+
+                    <p id="message" class="message"></p>
+
+                </form>
+
+
+                <div class="security-note">
+                    <span>🔒</span>
+                    Authorized Branch Employees Only
+                </div>
+
+            </div>
+
+
+            <div class="right-footer">
+                Powered by BiltySetu
+            </div>
+
+        </section>
+
+    </main>
+
+<script src="branch.js"></script>
+</body>
+</html>

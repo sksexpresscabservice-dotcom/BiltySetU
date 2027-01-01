@@ -1,0 +1,32 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/bookings/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"sender_name\": \"Updated Test Sender\",\r
+
+    \    \"sender_phone\": \"9876543210\",\r
+
+    \    \"sender_address\": \"Updated Delhi Test Address\",\r
+
+    \    \"receiver_name\": \"Test Receiver\",\r
+
+    \    \"receiver_phone\": \"9876543211\",\r
+
+    \    \"receiver_address\": \"Agra Test Address\",\r
+
+    \    \"total_charges\": 600,\r
+
+    \    \"payment_terms\": \"prepaid\",\r
+
+    \    \"remarks\": \"Booking Updated Successfully\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0z5y}}"
+order: 21000

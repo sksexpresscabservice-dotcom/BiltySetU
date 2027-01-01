@@ -1,0 +1,48 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/bookings
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"origin_branch_id\": 1,\r
+
+    \    \"destination_branch_id\": 2,\r
+
+    \    \"sender_name\": \"Consignment Test Sender\",\r
+
+    \    \"sender_phone\": \"9876543210\",\r
+
+    \    \"sender_address\": \"Delhi Test Address\",\r
+
+    \    \"receiver_name\": \"Consignment Test Receiver\",\r
+
+    \    \"receiver_phone\": \"9876543211\",\r
+
+    \    \"receiver_address\": \"Agra Test Address\",\r
+
+    \    \"total_charges\": 800,\r
+
+    \    \"payment_terms\": \"prepaid\",\r
+
+    \    \"remarks\": \"Multiple Consignment Test\",\r
+
+    \    \"items\": [\r
+
+    \        {\"consignment_type\": \"Bag\"},\r
+
+    \        {\"consignment_type\": \"Box\"},\r
+
+    \        {\"consignment_type\": \"FTL\"},\r
+
+    \        {\"consignment_type\": \"Nag\"}\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0z5y}}"
+order: 24000

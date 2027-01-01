@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/notifications
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Welcome to BiltySetu\",\r
+
+    \    \"message\": \"Notification Management API testing\",\r
+
+    \    \"notification_type\": \"general\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11es}}"
+order: 79000

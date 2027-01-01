@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://localhost:5000/api/notifications
+description: ""
+url: http://localhost:5000/api/notifications
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Employee Test\",\r
+
+    \    \"message\": \"Testing employee notification access\",\r
+
+    \    \"notification_type\": \"general\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_143a}}"
+order: 84000

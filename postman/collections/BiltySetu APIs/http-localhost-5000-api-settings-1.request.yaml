@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://localhost:5000/api/settings
+description: ""
+url: http://localhost:5000/api/settings
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"show_company_address\": 0,\r
+
+    \  \"show_company_phone\": 1,\r
+
+    \  \"show_company_email\": 1\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0d5t}}"
+order: 108000

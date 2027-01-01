@@ -1,0 +1,30 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/admin/branches
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"branch_name\": \"Jaipur Test Branch\",\r
+
+    \    \"phone\": \"9876543212\",\r
+
+    \    \"email\": \"jaipurtest1@example.com\",\r
+
+    \    \"address\": \"Test Address, Jaipur\",\r
+
+    \    \"city\": \"Jaipur\",\r
+
+    \    \"state\": \"Rajasthan\",\r
+
+    \    \"pincode\": \"302001\",\r
+
+    \    \"country\": \"India\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_04cv}}"
+order: 109000

@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://localhost:5000/api/receiving
+description: ""
+url: http://localhost:5000/api/receiving
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11es}}"
+order: 49000

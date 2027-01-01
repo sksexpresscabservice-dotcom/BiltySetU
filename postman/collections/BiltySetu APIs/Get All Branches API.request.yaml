@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/admin/branches
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{auth_secret_03e0}}"
+order: 6000

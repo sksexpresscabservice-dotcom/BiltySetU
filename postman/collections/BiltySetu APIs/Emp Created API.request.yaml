@@ -1,0 +1,26 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/admin/employees
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"employee_code\": \"TEST-EMP-002\",\r
+
+    \    \"branch_id\": 2,\r
+
+    \    \"employee_name\": \"Second Test Employee\",\r
+
+    \    \"email\": \"testemployee2@biltysetu.local\",\r
+
+    \    \"phone\": \"9999999998\",\r
+
+    \    \"password\": \"SecondEmployee@2026\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0z5y}}"
+order: 17000

@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/receiving
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"dispatch_id\": 3,\r
+
+    \    \"remarks\": \"Receiving API test\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11es}}"
+order: 48000

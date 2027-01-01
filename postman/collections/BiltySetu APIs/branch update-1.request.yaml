@@ -1,0 +1,33 @@
+$kind: http-request
+name: branch update
+description: ""
+url: http://localhost:5000/api/admin/branches/4
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"branch_code\": \"DEL001\",\r
+
+    \    \"branch_name\": \"Delhi Updated Test Branch\",\r
+
+    \    \"phone\": \"9876543210\",\r
+
+    \    \"email\": \"delhitest1@example.com\",\r
+
+    \    \"address\": \"Updated Test Address, Delhi\",\r
+
+    \    \"city\": \"Delhi\",\r
+
+    \    \"state\": \"Delhi\",\r
+
+    \    \"pincode\": \"110001\",\r
+
+    \    \"country\": \"India\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_04cv}}"
+order: 111000

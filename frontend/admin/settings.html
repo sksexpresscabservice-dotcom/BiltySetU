@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | BiltySetu Admin</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+<div class="admin-layout" id="adminLayout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo-box">
+                <img src="../../assets/logo.png" alt="BiltySetu Logo">
+            </div>
+            <div class="brand-name">BiltySetu</div>
+            <div class="brand-subtitle">Admin Panel</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="branch-management.html" class="nav-link">Branch Management</a>
+            <a href="employee-management.html" class="nav-link">Employee Management</a>
+            <a href="booking-management.html" class="nav-link">Booking Management</a>
+            <a href="bilty-management.html" class="nav-link">Bilty / LR Management</a>
+            <a href="reports.html" class="nav-link">Reports</a>
+            <a href="settings.html" class="nav-link active">Settings</a>
+        </nav>
+
+        <a href="login.html" class="nav-link logout-link">Logout</a>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle"
+                        type="button" aria-label="Toggle sidebar"
+                        aria-expanded="true">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your company and system preferences</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-avatar">A</div>
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span>Super Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>System Settings</h2>
+                    <p>Configure your BiltySetu admin panel settings.</p>
+                </div>
+            </div>
+
+            <form id="settingsForm">
+
+                <!-- COMPANY PROFILE -->
+                <section class="settings-card">
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>
+                        </div>
+                        <div>
+                            <h3>Company Profile</h3>
+                            <p>Manage your company information.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text" id="companyName" placeholder="Enter company name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Company Mobile Number</label>
+                            <input type="tel" id="companyPhone" placeholder="Enter mobile number">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Company Email</label>
+                            <input type="email" id="companyEmail" placeholder="Enter email address">
+                        </div>
+
+                        <div class="form-group">
+                            <label>GSTIN <span class="optional">(Optional)</span></label>
+                            <input type="text" id="companyGstin" placeholder="Enter GSTIN">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Company Address</label>
+                            <textarea id="companyAddress" rows="3" placeholder="Enter complete company address"></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Company Logo</label>
+                            <div class="logo-upload">
+                                <img id="companyLogoPreview" src="../../assets/logo.png" alt="Company Logo">
+                                <div>
+                                    <strong>Current Company Logo</strong>
+                                    <p>Logo used on your admin panel and Bilty PDF.</p>
+                                    <input type="file" id="companyLogo" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BILTY SETTINGS -->
+                <section class="settings-card">
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>
+                        </div>
+                        <div>
+                            <h3>Bilty / LR Settings</h3>
+                            <p>Configure Bilty numbering and PDF preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Bilty Number Prefix</label>
+                            <input type="text" id="biltyPrefix" placeholder="Example: BS">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Starting Bilty Number</label>
+                            <input type="number" id="startingBiltyNumber" min="1" placeholder="Example: 1001">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Automatic Bilty Numbering</label>
+                            <select id="automaticBiltyNumbering">
+                                <option value="yes">Enabled</option>
+                                <option value="no">Disabled</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Bilty PDF Format</label>
+                            <select id="biltyPdfFormat">
+                                <option value="A4">A4 Size</option>
+                                <option value="A5">A5 Size</option>
+                                <option value="Thermal">Thermal / Receipt Size</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-options">
+                        <label class="switch-row">
+                            <span><strong>Show Company Logo on Bilty</strong><small>Print company logo on generated Bilty PDF.</small></span>
+                            <input type="checkbox" id="showBiltyLogo" checked>
+                            <span class="switch"></span>
+                        </label>
+
+                        <label class="switch-row">
+                            <span><strong>Show Company Contact Details</strong><small>Print company mobile and address on Bilty.</small></span>
+                            <input type="checkbox" id="showBiltyContact" checked>
+                            <span class="switch"></span>
+                        </label>
+
+                        <label class="switch-row">
+                            <span><strong>Show GSTIN Field</strong><small>Keep GSTIN available as an optional Bilty field.</small></span>
+                            <input type="checkbox" id="showGstinField" checked>
+                            <span class="switch"></span>
+                        </label>
+
+                        <label class="switch-row">
+                            <span><strong>Show E-Way Bill Field</strong><small>Keep E-Way Bill available as an optional field.</small></span>
+                            <input type="checkbox" id="showEwayBillField" checked>
+                            <span class="switch"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- BRANCH SETTINGS -->
+                <section class="settings-card">
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>
+                        </div>
+                        <div>
+                            <h3>Branch Settings</h3>
+                            <p>Set your head office and default booking branch.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Head Office Branch</label>
+                            <select id="headOfficeBranch">
+                                <option value="">Select head office branch</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Default Booking Branch</label>
+                            <select id="defaultBookingBranch">
+                                <option value="">Select default booking branch</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="helper-text">Branch options will be connected to Branch Management.</p>
+                </section>
+
+                <!-- GENERAL SETTINGS -->
+                <section class="settings-card">
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        </div>
+                        <div>
+                            <h3>General Settings</h3>
+                            <p>Set date, time and default unit preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Date Format</label>
+                            <select id="dateFormat">
+                                <option value="DD-MM-YYYY">DD-MM-YYYY</option>
+                                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Time Zone</label>
+                            <select id="timeZone">
+                                <option value="Asia/Kolkata">India Standard Time (IST)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Currency</label>
+                            <select id="currency">
+                                <option value="INR">Indian Rupee (₹ INR)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Default Unit Type</label>
+                            <select id="defaultUnitType">
+                                <option value="Pieces">Pieces</option>
+                                <option value="Boxes">Boxes</option>
+                                <option value="Cartons">Cartons</option>
+                                <option value="Bags">Bags</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NOTIFICATION SETTINGS -->
+                <section class="settings-card">
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                        </div>
+                        <div>
+                            <h3>Notification Settings</h3>
+                            <p>Choose which system activities should generate notifications.</p>
+                        </div>
+                    </div>
+
+                    <div class="setting-options">
+                        <label class="switch-row">
+                            <span><strong>New Booking</strong><small>Notification when a new booking is created.</small></span>
+                            <input type="checkbox" id="notifyNewBooking" checked><span class="switch"></span>
+                        </label>
+
+                        <label class="switch-row">
+                            <span><strong>New Bilty</strong><small>Notification when a new Bilty is generated.</small></span>
+                            <input type="checkbox" id="notifyNewBilty" checked><span class="switch"></span>
+                        </label>
+
+                        <label class="switch-row">
+                            <span><strong>Dispatch Updates</strong><small>Notification when parcels are dispatched.</small></span>
+                            <input type="checkbox" id="notifyDispatch" checked><span class="switch"></span>
+                        </label>
+
+                        <label class="switch-row">
+                            <span><strong>Receiving Updates</strong><small>Notification when parcels are received.</small></span>
+                            <input type="checkbox" id="notifyReceiving" checked><span class="switch"></span>
+                        </label>
+
+                        <label class="switch-row">
+                            <span><strong>Cash Record Updates</strong><small>Notification when cash entries are recorded.</small></span>
+                            <input type="checkbox" id="notifyCashRecord" checked><span class="switch"></span>
+                        </label>
+                    </div>
+
+                    <p class="helper-text">SMS and WhatsApp notifications require separate integration.</p>
+                </section>
+
+                <!-- SECURITY SETTINGS -->
+                <section class="settings-card">
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
+                        </div>
+                        <div>
+                            <h3>Security Settings</h3>
+                            <p>Manage administrator account and password.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Admin Name</label>
+                            <input type="text" id="adminName" placeholder="Enter admin name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Admin Email</label>
+                            <input type="email" id="adminEmail" placeholder="Enter admin email">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" id="currentPassword" placeholder="Enter current password">
+                        </div>
+
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="newPassword" placeholder="Enter new password">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                        </div>
+                    </div>
+
+                    <p class="helper-text">Password changes will use secure admin authentication.</p>
+                </section>
+
+                <!-- BACKUP -->
+                <section class="settings-card">
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v4h16v-4"/></svg>
+                        </div>
+                        <div>
+                            <h3>Backup &amp; Data</h3>
+                            <p>Manage your system database backup.</p>
+                        </div>
+                    </div>
+
+                    <div class="backup-panel">
+                        <div>
+                            <strong>Database Backup</strong>
+                            <p>Keep a secure backup of your BiltySetu data.</p>
+                            <span class="backup-status" id="backupStatus">Last Backup: Not available yet</span>
+                        </div>
+                        <button type="button" class="secondary-btn" id="backupBtn">
+                            Create Backup
+                        </button>
+                    </div>
+                    <p class="helper-text">Database backup requires backend integration.</p>
+                </section>
+
+                <!-- SAVE BUTTONS -->
+                <div class="form-actions">
+                    <button type="reset" class="cancel-btn">Reset</button>
+                    <button type="submit" class="save-btn">Save Settings</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const overlay = document.getElementById("sidebarOverlay");
+    const adminLayout = document.getElementById("adminLayout");
+
+    function openSidebar() {
+        sidebar.classList.add("show");
+        overlay.classList.add("show");
+        adminLayout.classList.add("sidebar-expanded");
+        menuToggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove("show");
+        overlay.classList.remove("show");
+        adminLayout.classList.remove("sidebar-expanded");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleSidebar() {
+        if (sidebar.classList.contains("show")) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    }
+
+    menuToggle.addEventListener("click", toggleSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    function setInitialSidebar() {
+        if (window.innerWidth <= 760) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    }
+
+    setInitialSidebar();
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 760 && !sidebar.classList.contains("show")) {
+            closeSidebar();
+        }
+    });
+</script>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

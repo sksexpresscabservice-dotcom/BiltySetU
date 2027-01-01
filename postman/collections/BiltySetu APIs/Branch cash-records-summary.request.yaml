@@ -1,0 +1,10 @@
+$kind: http-request
+name: Branch cash-records/summary
+description: ""
+url: http://localhost:5000/api/cash-records/summary
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11es}}"
+order: 58000

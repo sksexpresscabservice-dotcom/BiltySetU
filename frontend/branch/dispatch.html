@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispatch | BiltySetu</title>
+
+    <link rel="stylesheet" href="dispatch.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="../../assets/logo.png" alt="BiltySetu Logo">
+
+            <div class="brand-text">
+                <h2>BiltySetu</h2>
+                <span>Branch Employee</span>
+            </div>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                Dashboard
+            </a>
+
+            <a href="new-bilty.html" class="menu-link">
+                New Bilty / Booking
+            </a>
+
+            <a href="bilty-records.html" class="menu-link">
+                Bilty Records
+            </a>
+
+            <a href="dispatch.html" class="menu-link active">
+                Dispatch
+            </a>
+
+            <a href="receiving.html" class="menu-link">
+                Receiving
+            </a>
+
+            <a href="tracking.html" class="menu-link">
+                Tracking
+            </a>
+
+            <a href="cash-records.html" class="menu-link">
+                Cash Records
+            </a>
+
+            <a href="index.html" class="menu-link logout-link">
+                Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <h4>BiltySetu</h4>
+            <p>Branch Management System</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <h2>Dispatch</h2>
+                    <p>Branch Employee Panel</p>
+                </div>
+
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-circle">E</div>
+
+                <div class="profile-info">
+                    <h4>Employee</h4>
+                    <span>Branch Staff</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE BODY -->
+        <section class="page-body">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>Dispatch Management</h1>
+                    <p>Manage and dispatch biltys to destination branches.</p>
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <p>Pending Dispatch</p>
+                    <h2>0</h2>
+                    <span>Bilty waiting for dispatch</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Today's Dispatch</p>
+                    <h2>0</h2>
+                    <span>Dispatched today</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Biltys Dispatched</p>
+                    <h2>0</h2>
+                    <span>All dispatched biltys</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Units Dispatched</p>
+                    <h2>0</h2>
+                    <span>Total parcels / units</span>
+                </div>
+
+            </div>
+
+
+            <!-- DISPATCH DETAILS -->
+            <div class="form-card">
+
+                <div class="section-heading">
+                    <h3>Dispatch Details</h3>
+                    <p>Enter dispatch and destination information.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Dispatch Number</label>
+                        <input type="text" value="Auto Generated" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>From Branch</label>
+                        <input type="text" value="Assigned Branch Name" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Destination Branch <span>*</span></label>
+                        <select id="destinationBranch" required>
+                            <option value="">Select Destination Branch</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dispatch Date <span>*</span></label>
+                        <input type="date" id="dispatchDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dispatch Time <span>*</span></label>
+                        <input type="time" id="dispatchTime" required>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VEHICLE DETAILS -->
+            <div class="form-card">
+
+                <div class="section-heading">
+                    <h3>Vehicle Details</h3>
+                    <p>Select the vehicle carrying these biltys.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Vehicle Number <span>*</span></label>
+                        <select id="vehicleNumber" required>
+                            <option value="">Select Vehicle Number</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vehicle Type</label>
+                        <input type="text" id="vehicleType"
+                        placeholder="Vehicle type will appear here" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Driver Name <span>*</span></label>
+                        <input type="text" id="driverName"
+                        placeholder="Enter driver name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Driver Mobile Number <span>*</span></label>
+                        <input type="tel" id="driverMobile"
+                        placeholder="Enter driver mobile number"
+                        maxlength="10" required>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SELECT BILTY RECORDS -->
+            <div class="records-card">
+
+                <div class="records-header">
+
+                    <div>
+                        <h3>Select Biltys for Dispatch</h3>
+                        <p>Select the pending biltys going to the selected destination branch.</p>
+                    </div>
+
+                    <div class="pending-label">
+                        Pending Dispatch
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH -->
+                <div class="search-row">
+
+                    <input type="text" id="searchBilty"
+                    placeholder="Search by Bilty Number or Sender Name">
+
+                    <button type="button" class="search-btn" id="searchBtn">
+                        Search
+                    </button>
+
+                </div>
+
+
+                <!-- BILTY TABLE -->
+                <div class="table-responsive">
+
+                    <table class="dispatch-table">
+
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="selectAll">
+                                </th>
+                                <th>Bilty No.</th>
+                                <th>Booking Date</th>
+                                <th>Sender Name</th>
+                                <th>Destination</th>
+                                <th>Total Units</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="dispatchTableBody">
+
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    <h4>No Pending Biltys Found</h4>
+                                    <p>Pending bilty records will appear here.</p>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- SELECTED SUMMARY -->
+                <div class="dispatch-summary">
+
+                    <div class="summary-item">
+                        <span>Selected Biltys</span>
+                        <strong id="selectedBiltyCount">0</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Total Units</span>
+                        <strong id="selectedUnitCount">0</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+                <div class="dispatch-actions">
+
+                    <button type="button" class="reset-btn" id="resetBtn">
+                        Reset
+                    </button>
+
+                    <button type="button" class="dispatch-btn" id="dispatchBtn">
+                        Confirm Dispatch
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT DISPATCH RECORDS -->
+            <div class="records-card recent-records">
+
+                <div class="records-header">
+
+                    <div>
+                        <h3>Recent Dispatch Records</h3>
+                        <p>Recently dispatched bilty details.</p>
+                    </div>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="dispatch-table">
+
+                        <thead>
+                            <tr>
+                                <th>Dispatch No.</th>
+                                <th>Date</th>
+                                <th>Destination</th>
+                                <th>Vehicle Number</th>
+                                <th>Total Biltys</th>
+                                <th>Total Units</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    <h4>No Dispatch Records Found</h4>
+                                    <p>Your dispatch records will appear here.</p>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR FUNCTION -->
+<script>
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+
+    menuToggle.addEventListener("click", function () {
+
+        if (window.innerWidth <= 768) {
+
+            sidebar.classList.toggle("mobile-open");
+
+        } else {
+
+            sidebar.classList.toggle("collapsed");
+            mainContent.classList.toggle("expanded");
+
+        }
+
+    });
+
+
+    document.addEventListener("click", function(event) {
+
+        if (
+            window.innerWidth <= 768 &&
+            sidebar.classList.contains("mobile-open") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+
+            sidebar.classList.remove("mobile-open");
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

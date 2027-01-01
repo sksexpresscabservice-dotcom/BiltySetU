@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | BiltySetu</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar show" id="sidebar">
+    <div class="brand">
+       <img src="../../assets/logo.png" alt="Biltysetu">
+      <div>
+        <h2>BiltySetu</h2>
+        <span>Courier Management</span>
+      </div>
+    </div>
+
+    
+
+    <nav class="menu">
+      <a href="dashboard.html" class="menu-link active">
+        <span class="menu-icon">▦</span> Dashboard
+      </a>
+      <a href="branch-management.html" class="menu-link">
+        <span class="menu-icon">⌂</span> Branch Management
+      </a>
+      <a href="#" class="menu-link">
+        <span class="menu-icon">♙</span> Employee Management
+      </a>
+      <a href="#" class="menu-link">
+        <span class="menu-icon">▤</span> Booking Management
+      </a>
+      <a href="#" class="menu-link">
+        <span class="menu-icon">▣</span> Bilty / LR Management
+      </a>
+    
+      <a href="#" class="menu-link">
+        <span class="menu-icon">▥</span> Reports
+      </a>
+      <a href="#" class="menu-link">
+        <span class="menu-icon">⚙</span> Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="../main.html" class="logout-link">
+        <span class="menu-icon">⇥</span> Logout
+      </a>
+      <div class="sidebar-version">BiltySetu Admin Panel v1.0</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="top-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+          <h2>Dashboard</h2>
+          <p>Welcome back, Admin!</p>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <button class="notification-btn" aria-label="Notifications">
+          ♧ <span class="notification-dot"></span>
+        </button>
+
+        <div class="admin-profile">
+          <div class="profile-avatar">A</div>
+          <div class="profile-info">
+            <strong>Super Admin</strong>
+            <span>Administrator</span>
+          </div>
+          <span class="profile-arrow">⌄</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- PAGE TITLE -->
+      <section class="welcome-section">
+        <div>
+          <h1>Business Overview</h1>
+          <p>Monitor your complete courier business from one place.</p>
+        </div>
+
+        <div class="date-filter">
+          <span>▣</span>
+          <select aria-label="Dashboard date filter">
+            <option>Today</option>
+            <option>This Week</option>
+            <option>This Month</option>
+            <option>This Year</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- STAT CARDS -->
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon blue">▤</div>
+            <span class="stat-label">Total Bookings</span>
+          </div>
+         <h2 id="totalBookings">0</h2>
+          <p class="stat-note">Across all branches</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon orange">▣</div>
+            <span class="stat-label">Total Bilty Generated</span>
+          </div>
+          <h2 id="totalBilties">0</h2>
+          <p class="stat-note">Consignment records</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon green">₹</div>
+            <span class="stat-label">Total Collection</span>
+          </div>
+          <h2 id="totalCollection">₹0</h2>
+          <p class="stat-note">Recorded collections</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon purple">⌂</div>
+            <span class="stat-label">Total Branches</span>
+          </div>
+          <h2 id="totalBranches">0</h2>
+          <p class="stat-note">Active branches</p>
+        </div>
+
+      </section>
+
+      <!-- SECOND STATS -->
+      <section class="small-stats-grid">
+        <div class="small-stat">
+          <div class="small-stat-icon pending">◷</div>
+          <div>
+            <span>Pending Payments</span>
+            <h3>₹0</h3>
+          </div>
+        </div>
+
+        <div class="small-stat">
+          <div class="small-stat-icon transit">➜</div>
+          <div>
+            <span>In Transit</span>
+            <h3>0</h3>
+          </div>
+        </div>
+
+        <div class="small-stat">
+          <div class="small-stat-icon delivered">✓</div>
+          <div>
+            <span>Delivered</span>
+            <h3>0</h3>
+          </div>
+        </div>
+
+        <div class="small-stat">
+          <div class="small-stat-icon employees">♙</div>
+          <div>
+            <span>Total Employees</span>
+           <h3 id="totalEmployees">0</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHARTS -->
+      <section class="charts-grid">
+
+        <div class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Booking Overview</h3>
+              <p>Booking activity during the week</p>
+            </div>
+            <span class="panel-tag">This Week</span>
+          </div>
+
+          <div class="chart">
+            <div class="chart-y-labels">
+              <span>100</span>
+              <span>75</span>
+              <span>50</span>
+              <span>25</span>
+              <span>0</span>
+            </div>
+
+            <div class="chart-area">
+              <div class="chart-grid-lines">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="bars">
+                <div class="bar-item"><div class="bar" style="height:45%"></div><span>Mon</span></div>
+                <div class="bar-item"><div class="bar" style="height:70%"></div><span>Tue</span></div>
+                <div class="bar-item"><div class="bar" style="height:55%"></div><span>Wed</span></div>
+                <div class="bar-item"><div class="bar" style="height:90%"></div><span>Thu</span></div>
+                <div class="bar-item"><div class="bar" style="height:65%"></div><span>Fri</span></div>
+                <div class="bar-item"><div class="bar" style="height:80%"></div><span>Sat</span></div>
+                <div class="bar-item"><div class="bar" style="height:40%"></div><span>Sun</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel delivery-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Shipment Status</h3>
+              <p>Current parcel status</p>
+            </div>
+          </div>
+
+          <div class="shipment-content">
+            <div class="donut">
+              <div class="donut-inner">
+                <strong id="totalParcels">0</strong>
+                <span>Total Parcels</span>
+              </div>
+            </div>
+
+            <div class="shipment-legend">
+              <div><i class="legend-dot delivered-dot"></i><span>Delivered</span><strong>0</strong></div>
+              <div><i class="legend-dot transit-dot"></i><span>In Transit</span><strong>0</strong></div>
+              <div><i class="legend-dot pending-dot"></i><span>Pending</span><strong>0</strong></div>
+              <div><i class="legend-dot cancelled-dot"></i><span>Cancelled</span><strong>0</strong></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RECENT BOOKINGS -->
+      <section class="panel bookings-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Recent Bookings</h3>
+            <p>Latest courier booking records from all branches</p>
+          </div>
+          <a href="#" class="view-all">View All →</a>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Bilty No.</th>
+                <th>Sender</th>
+                <th>Destination</th>
+                <th>Branch</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+             
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BRANCH PERFORMANCE -->
+      <section class="panel branch-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Branch Performance</h3>
+            <p>Booking performance across branches</p>
+          </div>
+          <a href="#" class="view-all">View All →</a>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Branch Name</th>
+                <th>Total Bookings</th>
+                <th>Delivered</th>
+                <th>Collection</th>
+                <th>Performance</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        © 2026 BiltySetu. All Rights Reserved.
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const sidebar = document.getElementById("sidebar");
+  const dashboard = document.querySelector(".dashboard");
+
+  menuToggle.addEventListener("click", function () {
+    sidebar.classList.toggle("show");
+    dashboard.classList.toggle("sidebar-collapsed");
+
+    const isOpen = sidebar.classList.contains("show");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
+</script>
+
+<script src="admin.js"></script>
+</body>
+</html>

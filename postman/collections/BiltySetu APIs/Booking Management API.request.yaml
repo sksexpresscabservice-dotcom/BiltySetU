@@ -1,0 +1,68 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/bookings
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"origin_branch_id\": 1,\r
+
+    \    \"destination_branch_id\": 2,\r
+
+    \    \"sender_name\": \"Test Sender\",\r
+
+    \    \"sender_phone\": \"9876543210\",\r
+
+    \    \"sender_address\": \"Delhi Test Address\",\r
+
+    \    \"receiver_name\": \"Test Receiver\",\r
+
+    \    \"receiver_phone\": \"9876543211\",\r
+
+    \    \"receiver_address\": \"Agra Test Address\",\r
+
+    \    \"total_charges\": 500,\r
+
+    \    \"payment_terms\": \"prepaid\",\r
+
+    \    \"remarks\": \"Test Booking\",\r
+
+    \    \"items\": [\r
+
+    \        {\r
+
+    \            \"item_description\": \"Clothes Parcel\",\r
+
+    \            \"quantity\": 2,\r
+
+    \            \"weight_kg\": 5,\r
+
+    \            \"declared_value\": 2000,\r
+
+    \            \"packaging_type\": \"Box\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"item_description\": \"Electronics Parcel\",\r
+
+    \            \"quantity\": 1,\r
+
+    \            \"weight_kg\": 3,\r
+
+    \            \"declared_value\": 5000,\r
+
+    \            \"packaging_type\": \"Carton\"\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0z5y}}"
+order: 18000

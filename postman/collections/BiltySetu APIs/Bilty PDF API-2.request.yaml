@@ -1,0 +1,10 @@
+$kind: http-request
+name: Bilty PDF API
+description: ""
+url: http://localhost:5000/api/bilty/2/pdf
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11es}}"
+order: 47000

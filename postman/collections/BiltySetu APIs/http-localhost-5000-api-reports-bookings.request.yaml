@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://localhost:5000/api/reports/bookings
+description: ""
+url: http://localhost:5000/api/reports/bookings
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11es}}"
+order: 73000

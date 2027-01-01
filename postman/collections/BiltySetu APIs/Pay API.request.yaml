@@ -1,0 +1,46 @@
+$kind: http-request
+description: ""
+url: ://localhost:5000/api/bookings
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"origin_branch_id\": 1,\r
+
+    \    \"destination_branch_id\": 2,\r
+
+    \    \"sender_name\": \"Payment Test Sender\",\r
+
+    \    \"sender_phone\": \"9876543210\",\r
+
+    \    \"sender_address\": \"Delhi\",\r
+
+    \    \"receiver_name\": \"Payment Test Receiver\",\r
+
+    \    \"receiver_phone\": \"9876543211\",\r
+
+    \    \"receiver_address\": \"Agra\",\r
+
+    \    \"total_charges\": 600,\r
+
+    \    \"payment_terms\": \"to_pay\",\r
+
+    \    \"remarks\": \"To Pay Type Test\",\r
+
+    \    \"items\": [\r
+
+    \        {\r
+
+    \            \"consignment_type\": \"Bag\"\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0980}}"
+order: 35000

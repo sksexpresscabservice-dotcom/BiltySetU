@@ -1,0 +1,13 @@
+$kind: http-request
+name: notifications/read-all
+description: ""
+url: http://localhost:5000/api/notifications/read-all
+method: PATCH
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11es}}"
+order: 82000

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilty / LR Management | BiltySetu Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="bilty-management.css">
+</head>
+
+<body>
+
+  <div class="admin-layout" id="adminLayout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <img src="../../assets/logo.png" alt="BiltySetu Logo" class="brand-logo">
+        <div class="brand-text">
+          <h2>BiltySetu</h2>
+          <span>Admin Panel</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a href="dashboard.html" class="nav-link">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="branch-management.html" class="nav-link">
+          <span class="nav-icon">⌂</span>
+          <span>Branch Management</span>
+        </a>
+
+        <a href="employee-management.html" class="nav-link">
+          <span class="nav-icon">♙</span>
+          <span>Employee Management</span>
+        </a>
+
+        <a href="booking-management.html" class="nav-link">
+          <span class="nav-icon">▤</span>
+          <span>Booking Management</span>
+        </a>
+
+        <a href="bilty-management.html" class="nav-link active">
+          <span class="nav-icon">▧</span>
+          <span>Bilty / LR Management</span>
+        </a>
+
+        <a href="reports.html" class="nav-link">
+          <span class="nav-icon">▥</span>
+          <span>Reports</span>
+        </a>
+
+        <a href="settings.html" class="nav-link">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="login.html" class="nav-link logout-link">
+          <span class="nav-icon">↪</span>
+          <span>Logout</span>
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="top-header">
+
+        <div class="header-left">
+
+          <!-- Three-line Sidebar Toggle -->
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open or close sidebar"
+            aria-expanded="true"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="page-heading">
+            <h1>Bilty / LR Management</h1>
+            <p>Manage and monitor all branch bilty records</p>
+          </div>
+
+        </div>
+
+        <div class="header-right">
+          <div class="admin-profile">
+            <div class="profile-avatar">A</div>
+
+            <div class="profile-info">
+              <strong>Administrator</strong>
+              <span>Super Admin</span>
+            </div>
+          </div>
+        </div>
+
+      </header>
+
+      <!-- Page Content -->
+      <section class="page-content">
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+
+          <div class="summary-card">
+            <div class="summary-top">
+              <div class="summary-icon total-icon">▧</div>
+              <span class="summary-label">All Records</span>
+            </div>
+            <h2>0</h2>
+            <p>Total Biltys</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-top">
+              <div class="summary-icon pending-icon">◷</div>
+              <span class="summary-label">Awaiting Dispatch</span>
+            </div>
+            <h2>0</h2>
+            <p>Pending Dispatch</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-top">
+              <div class="summary-icon transit-icon">⇢</div>
+              <span class="summary-label">On the Way</span>
+            </div>
+            <h2>0</h2>
+            <p>In Transit</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-top">
+              <div class="summary-icon received-icon">✓</div>
+              <span class="summary-label">Completed</span>
+            </div>
+            <h2>0</h2>
+            <p>Received Biltys</p>
+          </div>
+
+        </div>
+
+        <!-- Bilty Records -->
+        <div class="records-section">
+
+          <div class="section-heading">
+            <div>
+              <h2>All Bilty Records</h2>
+              <p>View and manage bilty records from all branches</p>
+            </div>
+
+            <div class="record-count">
+              Total Records: <strong>1,248</strong>
+            </div>
+          </div>
+
+          <!-- Search and Filters -->
+          <div class="filter-area">
+
+            <div class="search-box">
+              <span class="search-icon">⌕</span>
+              <input
+                type="text"
+                id="biltySearch"
+                placeholder="Search Bilty No., Sender Name or Mobile..."
+              >
+            </div>
+
+            <select id="fromBranchFilter">
+              <option value="">All From Branches</option>
+              <option value="Delhi Main Branch">Delhi Main Branch</option>
+              <option value="Jaipur Branch">Jaipur Branch</option>
+              <option value="Agra Branch">Agra Branch</option>
+            </select>
+
+            <select id="destinationFilter">
+              <option value="">All Destination Branches</option>
+              <option value="Delhi Main Branch">Delhi Main Branch</option>
+              <option value="Jaipur Branch">Jaipur Branch</option>
+              <option value="Agra Branch">Agra Branch</option>
+            </select>
+
+            <select id="statusFilter">
+              <option value="">All Status</option>
+              <option value="Pending Dispatch">Pending Dispatch</option>
+              <option value="Dispatched">Dispatched</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Received">Received</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+
+          </div>
+
+          <!-- Bilty Table -->
+          <div class="table-wrapper">
+
+            <table class="bilty-table">
+
+              <thead>
+                <tr>
+                  <th>BILTY NUMBER</th>
+                  <th>BOOKING DATE</th>
+                  <th>FROM BRANCH</th>
+                  <th>DESTINATION BRANCH</th>
+                  <th>SENDER NAME</th>
+                  <th>MOBILE NUMBER</th>
+                  <th>TOTAL UNITS</th>
+                  <th>DISPATCH DATE</th>
+                  <th>RECEIVING DATE</th>
+                  <th>AMOUNT</th>
+                  <th>STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><strong class="bilty-number">BS001248</strong></td>
+                  <td>27 Dec 2026</td>
+                  <td>Delhi Main Branch</td>
+                  <td>Jaipur Branch</td>
+                  <td>Rahul Sharma</td>
+                  <td>9876543210</td>
+                  <td>12</td>
+                  <td>27 Dec 2026</td>
+                  <td>—</td>
+                  <td class="amount">₹1,200</td>
+                  <td><span class="status pending">Pending Dispatch</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button type="button" class="action-btn view-btn">View</button>
+                      <button type="button" class="action-btn pdf-btn">PDF</button>
+                      <button type="button" class="action-btn print-btn">Print</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong class="bilty-number">BS001247</strong></td>
+                  <td>26 Dec 2026</td>
+                  <td>Jaipur Branch</td>
+                  <td>Agra Branch</td>
+                  <td>Amit Verma</td>
+                  <td>9876501234</td>
+                  <td>8</td>
+                  <td>27 Dec 2026</td>
+                  <td>—</td>
+                  <td class="amount">₹850</td>
+                  <td><span class="status transit">In Transit</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button type="button" class="action-btn view-btn">View</button>
+                      <button type="button" class="action-btn pdf-btn">PDF</button>
+                      <button type="button" class="action-btn print-btn">Print</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong class="bilty-number">BS001246</strong></td>
+                  <td>26 Dec 2026</td>
+                  <td>Delhi Main Branch</td>
+                  <td>Agra Branch</td>
+                  <td>Sunil Kumar</td>
+                  <td>9811122233</td>
+                  <td>5</td>
+                  <td>26 Dec 2026</td>
+                  <td>27 Dec 2026</td>
+                  <td class="amount">₹600</td>
+                  <td><span class="status received">Received</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button type="button" class="action-btn view-btn">View</button>
+                      <button type="button" class="action-btn pdf-btn">PDF</button>
+                      <button type="button" class="action-btn print-btn">Print</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong class="bilty-number">BS001245</strong></td>
+                  <td>25 Dec 2026</td>
+                  <td>Agra Branch</td>
+                  <td>Delhi Main Branch</td>
+                  <td>Vikas Singh</td>
+                  <td>9898989898</td>
+                  <td>15</td>
+                  <td>26 Dec 2026</td>
+                  <td>—</td>
+                  <td class="amount">₹1,750</td>
+                  <td><span class="status dispatched">Dispatched</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button type="button" class="action-btn view-btn">View</button>
+                      <button type="button" class="action-btn pdf-btn">PDF</button>
+                      <button type="button" class="action-btn print-btn">Print</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong class="bilty-number">BS001244</strong></td>
+                  <td>24 Dec 2026</td>
+                  <td>Jaipur Branch</td>
+                  <td>Delhi Main Branch</td>
+                  <td>Mohit Gupta</td>
+                  <td>9900112233</td>
+                  <td>3</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td class="amount">₹450</td>
+                  <td><span class="status cancelled">Cancelled</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button type="button" class="action-btn view-btn">View</button>
+                      <button type="button" class="action-btn pdf-btn">PDF</button>
+                      <button type="button" class="action-btn print-btn">Print</button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <!-- Pagination -->
+          <div class="table-footer">
+
+            <p>Showing <strong>1–5</strong> of <strong>1,248</strong> records</p>
+
+            <div class="pagination">
+              <button type="button" class="page-btn" disabled>Previous</button>
+              <button type="button" class="page-number active-page">1</button>
+              <button type="button" class="page-number">2</button>
+              <button type="button" class="page-number">3</button>
+              <span class="page-dots">...</span>
+              <button type="button" class="page-number">250</button>
+              <button type="button" class="page-btn">Next</button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Sidebar Toggle Script -->
+  <script>
+    const adminLayout = document.getElementById("adminLayout");
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    function isMobileScreen() {
+      return window.matchMedia("(max-width: 900px)").matches;
+    }
+
+    function openSidebar() {
+      if (isMobileScreen()) {
+        sidebar.classList.add("show-sidebar");
+        sidebarOverlay.classList.add("show-overlay");
+        menuToggle.setAttribute("aria-expanded", "true");
+      } else {
+        adminLayout.classList.remove("sidebar-collapsed");
+        menuToggle.setAttribute("aria-expanded", "true");
+      }
+    }
+
+    function closeSidebar() {
+      if (isMobileScreen()) {
+        sidebar.classList.remove("show-sidebar");
+        sidebarOverlay.classList.remove("show-overlay");
+        menuToggle.setAttribute("aria-expanded", "false");
+      } else {
+        adminLayout.classList.add("sidebar-collapsed");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    menuToggle.addEventListener("click", function () {
+      if (isMobileScreen()) {
+        if (sidebar.classList.contains("show-sidebar")) {
+          closeSidebar();
+        } else {
+          openSidebar();
+        }
+      } else {
+        if (adminLayout.classList.contains("sidebar-collapsed")) {
+          openSidebar();
+        } else {
+          closeSidebar();
+        }
+      }
+    });
+
+    sidebarOverlay.addEventListener("click", closeSidebar);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && isMobileScreen()) {
+        closeSidebar();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      sidebar.classList.remove("show-sidebar");
+      sidebarOverlay.classList.remove("show-overlay");
+
+      if (isMobileScreen()) {
+        adminLayout.classList.remove("sidebar-collapsed");
+        menuToggle.setAttribute("aria-expanded", "false");
+      } else {
+        menuToggle.setAttribute(
+          "aria-expanded",
+          adminLayout.classList.contains("sidebar-collapsed") ? "false" : "true"
+        );
+      }
+    });
+  </script>
+<script src="admin.js"></script>
+</body>
+</html>

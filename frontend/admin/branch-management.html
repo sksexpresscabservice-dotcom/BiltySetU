@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>Branch Management | BiltySetu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="branch-management.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">
+        <img src="../../assets/logo.png" alt="BiltySetu Logo" class="brand-logo">
+        <span class="brand-copy">
+          <strong>BiltySetu</strong>
+          <small>Courier Management</small>
+        </span>
+      </a>
+
+   
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="dashboard.html"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+        <a class="nav-link active" href="branch-management.html"><span class="nav-icon">⌂</span><span>Branch Management</span></a>
+        <a class="nav-link" href="employee-management.html"><span class="nav-icon">♙</span><span>Employee Management</span></a>
+        <a class="nav-link" href="booking-management.html"><span class="nav-icon">▤</span><span>Booking Management</span></a>
+        <a class="nav-link" href="bilty-management.html"><span class="nav-icon">▣</span><span>Bilty / LR Management</span></a>
+
+        <a class="nav-link" href="reports.html"><span class="nav-icon">▥</span><span>Reports</span></a>
+        <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span><span>Settings</span></a>
+      </nav>
+
+      <a class="logout-link" href="login.html"><span class="nav-icon">⇥</span><span>Logout</span></a>
+      <div class="sidebar-footer">BiltySetu Admin Panel v1.0</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Toggle sidebar"
+          onclick="document.getElementById('sidebar').classList.toggle('show')">☰</button>
+        <div class="page-heading">
+          <h1>Branch Management</h1>
+          <p>Welcome back, Admin!</p>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-button" type="button" aria-label="Search">⌕</button>
+          <button class="icon-button notification" type="button" aria-label="Notifications">♧</button>
+          <div class="admin-profile">
+            <span class="avatar">A</span>
+            <span class="admin-copy"><strong>Super Admin</strong><small>Administrator</small></span>
+            <span class="profile-arrow">⌄</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-intro">
+          <div>
+            <h2>Branch Management</h2>
+            <p>Add new branches and manage your registered branch details.</p>
+          </div>
+          <a class="primary-button" href="#add-branch">＋ Add New Branch</a>
+        </div>
+
+        <article class="total-card">
+          <span class="total-icon">⌂</span>
+          <div>
+            <p>Total Branches</p>
+            <h3 id="totalBranches">0</h3>
+            <small>Total branches added in the system</small>
+          </div>
+        </article>
+
+        <section class="panel" id="branch-records">
+          <div class="panel-heading">
+            <div>
+              <h3>Branch List</h3>
+              <p>All branches added by the admin are shown here.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>BRANCH NAME</th>
+                  <th>BRANCH CODE</th>
+                  <th>BRANCH ADDRESS</th>
+                  <th>MOBILE NUMBER</th>
+                  <th>EMAIL ADDRESS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="branchTableBody">
+    <tr>
+        <td colspan="6">Loading branches...</td>
+    </tr>
+</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel add-panel" id="add-branch">
+          <div class="panel-heading">
+            <div>
+              <h3>Add New Branch</h3>
+              <p>Fill in the branch details to add a new branch.</p>
+            </div>
+            <span class="required-note"><span>*</span> Required fields</span>
+          </div>
+
+          <form id="branchForm">
+            <div class="form-grid">
+              <label>Branch Name <span>*</span>
+                <input type="text" id="branchName" placeholder="Enter branch name" required>
+              </label>
+              <label>Branch Code
+                <input type="text" id="branchCode" placeholder="Branch code" readonly required>
+                <small class="field-help">This code will be generated automatically.</small>
+              </label>
+              <label>Mobile Number
+               <input type="tel" id="branchPhone" placeholder="Enter branch mobile number" required>
+              </label>
+              <label>Email Address
+               <input type="email" id="branchEmail" placeholder="Enter branch email address">
+              </label>
+              <label class="full-width">Branch Address <span>*</span>
+    <textarea id="branchAddress" rows="3"
+        placeholder="Enter complete branch address" required></textarea>
+</label>
+
+<label>City <span>*</span>
+    <input type="text" id="branchCity"
+        placeholder="Enter city" required>
+</label>
+
+<label>State <span>*</span>
+    <input type="text" id="branchState"
+        placeholder="Enter state" required>
+</label>
+
+<label>Pincode
+    <input type="text" id="branchPincode"
+        placeholder="Enter pincode">
+</label>
+            </div>
+            <div class="form-bottom">
+              <p class="form-hint">Branch code is created automatically when the branch is saved.</p>
+              <div class="form-buttons">
+                <button class="secondary-button" type="reset">Clear</button>
+                <button class="primary-button" type="submit" id="saveBranchBtn">
+    Save Branch
+</button>
+              </div>
+            </div>
+          <form>
+        </section>
+
+        <footer class="page-footer">© 2026 BiltySetu. All rights reserved.</footer>
+      </section>
+    </main>
+  </div>
+<script src="admin.js"></script>
+</body>
+</html>

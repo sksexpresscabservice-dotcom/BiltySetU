@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/bilty
+method: POST
+body:
+  type: json
+  content: "{\r\n    \"booking_id\": 2\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0z5y}}"
+order: 25000

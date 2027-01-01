@@ -1,0 +1,32 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/admin/branches/3
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"branch_code\": \"AUD001\",\r
+
+    \    \"branch_name\": \"Audit Test Branch Updated\",\r
+
+    \    \"phone\": \"9876501234\",\r
+
+    \    \"email\": \"audit-branch@example.com\",\r
+
+    \    \"address\": \"Main Road Updated\",\r
+
+    \    \"city\": \"Delhi\",\r
+
+    \    \"state\": \"Delhi\",\r
+
+    \    \"pincode\": \"110001\",\r
+
+    \    \"country\": \"India\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0d5t}}"
+order: 98000

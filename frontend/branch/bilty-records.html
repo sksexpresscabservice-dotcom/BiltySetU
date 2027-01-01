@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilty Records | BiltySetu</title>
+
+    <link rel="stylesheet" href="bilty-records.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="../../assets/logo.png" alt="BiltySetu Logo">
+
+            <div class="brand-text">
+                <h2>BiltySetu</h2>
+                <span>Branch Employee</span>
+            </div>
+        </div>
+
+      
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                Dashboard
+            </a>
+
+            <a href="new-bilty.html" class="menu-link">
+                New Bilty / Booking
+            </a>
+
+            <a href="bilty-records.html" class="menu-link active">
+                Bilty Records
+            </a>
+
+            <a href="tracking.html" class="menu-link">
+                Tracking
+            </a>
+
+            <a href="cash-records.html" class="menu-link">
+                Cash Records
+            </a>
+
+            <a href="index.html" class="menu-link logout-link">
+                Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <h4>BiltySetu</h4>
+            <p>Branch Management System</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <h2>Bilty Records</h2>
+                    <p>Branch Employee Panel</p>
+                </div>
+
+            </div>
+
+            <div class="profile">
+                <div class="profile-circle">E</div>
+
+                <div class="profile-info">
+                    <h4>Employee</h4>
+                    <span>Branch Staff</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE BODY -->
+        <section class="page-body">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Bilty Records</h1>
+                    <p>Manage and view all your branch bilty records.</p>
+                </div>
+
+                <a href="new-bilty.html" class="primary-btn">
+                    
+                </a>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <p>Total Biltys</p>
+                    <h2>0</h2>
+                    <span>All booking records</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Today's Biltys</p>
+                    <h2>0</h2>
+                    <span>Created today</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Units</p>
+                    <h2>0</h2>
+                    <span>Total booked units</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Pending Dispatch</p>
+                    <h2>0</h2>
+                    <span>Waiting for dispatch</span>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="filter-card">
+
+                <div class="section-heading">
+                    <h3>Search Bilty Records</h3>
+                    <p>Find bilty records using the details below.</p>
+                </div>
+
+                <div class="filter-grid">
+
+                    <div class="form-group">
+                        <label for="searchBilty">Search Bilty</label>
+                        <input type="text" id="searchBilty"
+                        placeholder="Bilty No. / Sender Name / Mobile">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fromDate">From Date</label>
+                        <input type="date" id="fromDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toDate">To Date</label>
+                        <input type="date" id="toDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">Destination Branch</label>
+
+                        <select id="destination">
+                            <option value="">All Branches</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="filter-actions">
+                    <button class="primary-btn" id="searchBtn">
+                        Search Records
+                    </button>
+
+                    <button class="reset-btn" id="resetBtn">
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- BILTY RECORDS TABLE -->
+            <div class="records-card">
+
+                <div class="records-header">
+
+                    <div>
+                        <h3>All Bilty Records</h3>
+                        <p>All biltys created by your branch.</p>
+                    </div>
+
+                    <button class="export-btn" id="exportBtn">
+                        Export Records
+                    </button>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="records-table">
+
+                        <thead>
+                            <tr>
+                                <th>Bilty No.</th>
+                                <th>Sender Name</th>
+                                <th>Mobile</th>
+                                <th>From Branch</th>
+                                <th>Destination</th>
+                                <th>Total Units</th>
+                                <th>Dispatch Date</th>
+                                <th>Receiving Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recordsTableBody">
+
+                            <tr>
+                                <td colspan="10" class="empty-state">
+                                    <h4>No Bilty Records Found</h4>
+                                    <p>Your created bilty records will appear here.</p>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="table-footer">
+
+                    <p>Showing 0 records</p>
+
+                    <div class="pagination">
+                        <button disabled>Previous</button>
+                        <button class="current-page">1</button>
+                        <button disabled>Next</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR FUNCTION -->
+<script>
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+
+    menuToggle.addEventListener("click", function () {
+
+        if (window.innerWidth <= 768) {
+
+            sidebar.classList.toggle("mobile-open");
+
+        } else {
+
+            sidebar.classList.toggle("collapsed");
+            mainContent.classList.toggle("expanded");
+
+        }
+
+    });
+
+
+    document.addEventListener("click", function(event) {
+
+        if (
+            window.innerWidth <= 768 &&
+            sidebar.classList.contains("mobile-open") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+
+            sidebar.classList.remove("mobile-open");
+
+        }
+
+    });
+
+
+    document.getElementById("resetBtn").addEventListener("click", function() {
+
+        document.getElementById("searchBilty").value = "";
+        document.getElementById("fromDate").value = "";
+        document.getElementById("toDate").value = "";
+        document.getElementById("destination").value = "";
+
+    });
+
+</script>
+<script src="branch.js"></script>
+</body>
+</html>

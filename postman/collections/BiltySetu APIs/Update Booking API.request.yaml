@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/bookings/6
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"payment_terms\": \"to_pay\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0980}}"
+order: 36000

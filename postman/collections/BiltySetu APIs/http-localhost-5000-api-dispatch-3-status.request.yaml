@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:5000/api/dispatch/3/status
+description: ""
+url: http://localhost:5000/api/dispatch/3/status
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"dispatch_status\": \"dispatched\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11es}}"
+order: 52000

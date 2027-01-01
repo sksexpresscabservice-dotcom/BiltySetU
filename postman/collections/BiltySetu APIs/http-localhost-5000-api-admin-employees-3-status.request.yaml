@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://localhost:5000/api/admin/employees/3/status
+description: ""
+url: http://localhost:5000/api/admin/employees/3/status
+method: PATCH
+body:
+  type: json
+  content: "{\r\n    \"status\": \"active\"\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0d5t}}"
+order: 99000

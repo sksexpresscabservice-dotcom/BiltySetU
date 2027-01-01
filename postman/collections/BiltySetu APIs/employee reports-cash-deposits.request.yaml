@@ -1,0 +1,10 @@
+$kind: http-request
+name: employee reports/cash-deposits
+description: ""
+url: http://localhost:5000/api/reports/cash-deposits
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_143a}}"
+order: 76000

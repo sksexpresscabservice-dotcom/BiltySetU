@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard | BiltySetu</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar show" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-image-box">
+                <img src="../../assets/logo.png" alt="BiltySetu Logo">
+            </div>
+
+            <div class="logo-text">
+                <h2>BiltySetu</h2>
+                <p>Branch Employee</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            
+
+            <a href="dashboard.html" class="menu-link active">
+                <span>Dashboard</span>
+            </a>
+
+            <a href="new-bilty.html" class="menu-link">
+                <span>New Bilty / Booking</span>
+            </a>
+
+            <a href="bilty-records.html" class="menu-link">
+                <span>Bilty Records</span>
+            </a>
+
+            <a href="tracking.html" class="menu-link">
+                <span>Tracking</span>
+            </a>
+
+            <a href="cash-records.html" class="menu-link">
+                <span>Cash Records</span>
+            </a>
+
+            <a href="index.html" class="menu-link logout-link">
+                Logout
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>BiltySetu</p>
+            <span>Branch Management System</span>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Toggle Sidebar"
+                        aria-expanded="true">
+                    ☰
+                </button>
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Branch Employee Panel</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="employee-profile">
+                    <div class="profile-avatar">E</div>
+
+                    <div class="profile-info">
+                        <h4>Employee</h4>
+                        <p>Branch Staff</p>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Content -->
+        <section class="page-content">
+
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div>
+                    <h1>Welcome Back!</h1>
+                    <p>Manage your branch Bilty and parcel records.</p>
+                </div>
+
+                <a href="new-bilty.html" class="primary-btn">
+                    Create New Bilty
+                </a>
+            </div>
+
+
+            <!-- Branch Information -->
+            <div class="branch-info-card">
+                <div>
+                    <span>YOUR ASSIGNED BRANCH</span>
+                    <h3>Assigned Branch Name</h3>
+                </div>
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div>
+                        <p>Today's Bilties</p>
+                        <h2>0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Total Units</p>
+                        <h2>0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Pending Dispatch</p>
+                        <h2>0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Pending Receiving</p>
+                        <h2>0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Cash Summary -->
+            <div class="section-grid">
+
+                <div class="content-card cash-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Today's Cash Collection</h3>
+                            <p>Cash received from bookings</p>
+                        </div>
+                    </div>
+
+                    <h2 class="cash-amount">₹0.00</h2>
+                    <p class="card-note">Today's total cash received</p>
+                </div>
+
+                <div class="content-card handover-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Cash Handover</h3>
+                            <p>Cash handover record</p>
+                        </div>
+                    </div>
+
+                    <div class="handover-details">
+                        <div>
+                            <span>Cash Received</span>
+                            <strong>₹0.00</strong>
+                        </div>
+
+                        <div>
+                            <span>Cash Handed Over</span>
+                            <strong>₹0.00</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Recent Bilty Records -->
+            <div class="content-card records-card">
+
+                <div class="card-heading records-heading">
+                    <div>
+                        <h3>Recent Bilty Records</h3>
+                        <p>Recently created booking records</p>
+                    </div>
+
+                    <a href="bilty-records.html" class="view-all">
+                        View All
+                    </a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bilty No.</th>
+                                <th>Sender Name</th>
+                                <th>Destination</th>
+                                <th>Total Units</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="empty-row">
+                                    No Bilty records available yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+
+            <!-- Dispatch and Receiving -->
+            <div class="section-grid bottom-grid">
+
+                <div class="content-card activity-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Dispatch Summary</h3>
+                            <p>Parcels waiting for dispatch</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-value">
+                        <h2>0</h2>
+                        <span>Pending Bilties</span>
+                    </div>
+
+                    <a href="dispatch.html" class="text-link">
+                        Open Dispatch →
+                    </a>
+                </div>
+
+
+                <div class="content-card activity-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Receiving Summary</h3>
+                            <p>Incoming parcels to be received</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-value">
+                        <h2>0</h2>
+                        <span>Pending Bilties</span>
+                    </div>
+
+                    <a href="receiving.html" class="text-link">
+                        Open Receiving →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Sidebar Toggle JavaScript -->
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const dashboard = document.querySelector(".dashboard");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+        dashboard.classList.toggle("sidebar-collapsed");
+
+        const isOpen = sidebar.classList.contains("show");
+        menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+</script>
+<script src="branch.js"></script>
+</body>
+</html>

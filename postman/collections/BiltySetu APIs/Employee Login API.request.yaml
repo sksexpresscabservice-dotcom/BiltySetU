@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/auth/employee/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"employee_code\": \"YOUR_EMPLOYEE_CODE\",\r
+
+    \    \"password\": \"YOUR_EMPLOYEE_PASSWORD\"\r
+
+    }"
+order: 2000

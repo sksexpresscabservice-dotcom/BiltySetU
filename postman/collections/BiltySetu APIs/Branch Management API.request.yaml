@@ -1,0 +1,32 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/admin/branches/2
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"branch_code\": \"TEST-BR-002\",\r
+
+    \    \"branch_name\": \"BiltySetu Updated Test Branch\",\r
+
+    \    \"phone\": \"9999999999\",\r
+
+    \    \"email\": \"testbranch2@biltysetu.local\",\r
+
+    \    \"address\": \"Updated Test Road\",\r
+
+    \    \"city\": \"Delhi\",\r
+
+    \    \"state\": \"Delhi\",\r
+
+    \    \"pincode\": \"110001\",\r
+
+    \    \"country\": \"India\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0m0z}}"
+order: 9000

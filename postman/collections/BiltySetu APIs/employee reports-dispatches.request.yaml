@@ -1,0 +1,10 @@
+$kind: http-request
+name: employee reports/dispatches
+description: ""
+url: http://localhost:5000/api/reports/dispatches
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_143a}}"
+order: 77000

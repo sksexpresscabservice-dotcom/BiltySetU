@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>Booking Management | BiltySetu</title>
+  <link rel="stylesheet" href="booking-management.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <img src="../../assets/logo.png" alt="BiltySetu Logo" class="brand-logo">
+      <div class="brand-copy">
+        <strong>BiltySetu</strong>
+        <small>COURIER MANAGEMENT</small>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <a class="nav-link" href="dashboard.html">
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+      </a>
+
+      <a class="nav-link" href="branch-management.html">
+        <span class="nav-icon">▤</span>
+        <span>Branch Management</span>
+      </a>
+
+      <a class="nav-link" href="employee-management.html">
+        <span class="nav-icon">♙</span>
+        <span>Employee Management</span>
+      </a>
+
+      <a class="nav-link active" href="booking-management.html">
+        <span class="nav-icon">▤</span>
+        <span>Booking Management</span>
+      </a>
+
+      <a class="nav-link" href="bilty-management.html">
+        <span class="nav-icon">▣</span>
+        <span>Bilty / LR Management</span>
+      </a>
+
+      <a class="nav-link" href="reports.html">
+        <span class="nav-icon">▥</span>
+        <span>Reports</span>
+      </a>
+
+      <a class="nav-link" href="settings.html">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <a class="logout-link" href="login.html">
+      <span class="nav-icon">↪</span>
+      <span>Logout</span>
+    </a>
+
+    <div class="sidebar-footer">
+      © 2026 BiltySetu
+    </div>
+
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <button class="menu-toggle"
+        onclick="document.getElementById('sidebar').classList.toggle('show')">
+        ☰
+      </button>
+
+      <div class="page-heading">
+        <h1>Booking Management</h1>
+        <p>Manage and monitor all courier bookings</p>
+      </div>
+
+      <div class="topbar-right">
+        <div class="admin-profile">
+          <div class="avatar">A</div>
+          <div class="admin-copy">
+            <strong>Main Admin</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <section class="content">
+
+      <div class="page-intro">
+        <div>
+          <h2>Booking Management</h2>
+          <p>View and manage bookings from all branches.</p>
+        </div>
+      </div>
+
+      <!-- TOTAL BOOKINGS -->
+      <div class="total-card">
+        <div class="total-icon">▤</div>
+        <div>
+          <p>Total Bookings</p>
+          <h3 id="bookingTotalCount">0</h3>
+          <small>All branch bookings</small>
+        </div>
+      </div>
+
+      <!-- BOOKING TABLE -->
+      <div class="panel">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Booking List</h3>
+            <p>Complete booking records</p>
+          </div>
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="filter-row">
+
+          <input
+            type="text"
+            id="bookingSearch"
+            placeholder="Search booking no., sender or mobile..."
+          >
+
+          <select id="bookingStatusFilter">
+            <option value="">All Booking Status</option>
+            <option value="booked">Booked</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="completed">Completed</option>
+          </select>
+
+        </div>
+
+        <div id="bookingMessage" class="booking-message"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>BOOKING NO.</th>
+                <th>BOOKING DATE</th>
+                <th>FROM BRANCH</th>
+                <th>DESTINATION</th>
+                <th>SENDER NAME</th>
+                <th>MOBILE</th>
+                <th>AMOUNT</th>
+                <th>PAYMENT TYPE</th>
+                <th>PAYMENT STATUS</th>
+                <th>BOOKING STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+
+            <tbody id="bookingTableBody">
+              <tr>
+                <td colspan="11" class="empty-row">
+                  Loading bookings...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- BOOKING DETAILS MODAL -->
+      <div class="modal-overlay" id="bookingDetailsModal">
+
+        <div class="modal-box">
+
+          <div class="modal-header">
+            <div>
+              <h3>Booking Details</h3>
+              <p>Complete information about this booking</p>
+            </div>
+
+            <button type="button" class="close-modal"
+              id="closeBookingModal">×</button>
+          </div>
+
+          <div id="bookingDetailsContent" class="details-content">
+            Select a booking to view its details.
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+        © 2026 BiltySetu Courier Management System
+      </footer>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
